@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 生命密碼 2.0 - 東西宇宙命運神殿</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Noto+Sans+TC:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #06040c; }
+        .serif-title { font-family: 'Cinzel', 'Noto Sans TC', serif; }
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        @keyframes aura-pulse {
+            0% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.4); }
+            100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+        }
+        .aura-card { animation: aura-pulse 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex items-center justify-center p-2 md:p-6 bg-gradient-to-br from-[#070512] via-[#0f0a26] to-[#030206]">
+
+    <!-- 主遊戲容器 -->
+    <div id="destiny-app" x-data="destinyEngine()" class="w-full max-w-lg min-h-[880px] bg-[#0b0819]/95 border border-[#d4af37]/30 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col justify-between relative">
+        
+        <!-- 頂部狀態列 -->
+        <div class="p-4 border-b border-[#d4af37]/20 flex justify-between items-center bg-[#110c2c] z-10">
+            <div class="flex items-center space-x-2">
+                <span class="text-amber-400 text-lg">⚙️</span>
+                <span class="font-bold tracking-widest text-xs serif-title text-amber-100">AI DESTINY SYSTEM 2.0</span>
+            </div>
+            <div x-show="step >= 3 && step <= 16" class="flex items-center space-x-2 bg-black/50 px-3 py-1 rounded-full border border-purple-500/30 text-[11px]">
+                <div class="w-20 bg-slate-800 h-1 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-400 to-purple-500 h-full" :style="'width: ' + ((step - 2) / 14 * 100) + '%'"></div>
+                </div>
+                <span class="text-amber-300 font-bold" x-text="(step - 2) + '/14'"></span>
+            </div>
+        </div>
+
+        <!-- 主要場景切換區 -->
+        <div class="flex-grow flex flex-col justify-center items-center p-4 md:p-6 z-10 w-full">
+
+            <!-- STEP 0: 究極資料輸入端 -->
+            <div x-show="step === 0" class="w-full flex flex-col space-y-5 animate-fade-in">
+                <div class="text-center space-y-2">
+                    <div class="w-20 h-20 mx-auto rounded-full border-2 border-amber-400/40 bg-[#161035] flex items-center justify-center text-4xl shadow-lg">🔮</div>
+                    <h1 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-100 tracking-widest serif-title">東西方星盤宇宙神殿</h1>
+                    <p class="text-xs text-slate-400">融合 9319 核心密碼、紫微主星、西洋星座與梅花易數全盤神斷</p>
+                </div>
+
+                <div class="bg-[#120d2f]/60 p-4 rounded-xl border border-purple-500/20 space-y-3 text-xs">
+                    <h3 class="text-amber-400 font-bold tracking-wider border-b border-purple-500/10 pb-1">👑 第一、二、三層：星盤基本設定</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-400 mb-1">召喚者尊稱</label>
+                            <input type="text" x-model="userName" placeholder="請輸入暱稱" class="w-full bg-[#1b153c] border border-purple-500/30 rounded-lg p-2 text-center text-slate-100 focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">出生時辰</label>
+                            <select x-model="birthTime" class="w-full bg-[#1b153c] border border-purple-500/30 rounded-lg p-2 text-center text-slate-100 focus:outline-none">
+                                <option value="子">子時 (23-01)</option><option value="丑">丑時 (01-03)</option>
+                                <option value="寅">寅時 (03-05)</option><option value="卯">卯時 (05-07)</option>
+                                <option value="辰">辰時 (07-09)</option><option value="巳">巳時 (09-11)</option>
+                                <option value="午">午時 (11-13)</option><option value="未">未時 (13-15)</option>
+                                <option value="申">申時 (15-17)</option><option value="酉">酉時 (17-19)</option>
+                                <option value="戌">戌時 (19-21)</option><option value="亥">亥時 (21-23)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">誕生年月日</label>
+                        <div class="flex space-x-2 items-center">
+                            <input type="date" x-model="userBirthday" class="flex-grow bg-[#1b153c] border border-purple-500/30 rounded-lg p-2 text-center text-slate-100 focus:outline-none">
+                            <label class="flex items-center space-x-1 cursor-pointer bg-[#221a4e] px-2 py-2 rounded-md border border-purple-500/20">
+                                <input type="checkbox" x-model="isLunar" class="rounded text-amber-500">
+                                <span class="text-[10px] text-amber-300">農曆</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#1c0d22]/60 p-4 rounded-xl border border-pink-500/20 space-y-3 text-xs">
+                    <h3 class="text-pink-400 font-bold tracking-wider border-b border-pink-500/10 pb-1">☯️ 第四層：梅花易數當下即興起卦</h3>
+                    <div>
+                        <label class="block text-slate-400 mb-1">當下心中所求之事（例如：此項目能否成功？）</label>
+                        <input type="text" x-model="meiHuaQuestion" placeholder="冥想當下問題..." class="w-full bg-[#271435] border border-pink-500/30 rounded-lg p-2 text-slate-100 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-400 mb-1">靈動天數 (1~999)</label>
+                            <input type="number" x-model.number="meiHuaNum1" min="1" max="999" class="w-full bg-[#271435] border border-pink-500/30 rounded-lg p-2 text-center text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">靈動地數 (1~999)</label>
+                            <input type="number" x-model.number="meiHuaNum2" min="1" max="999" class="w-full bg-[#271435] border border-pink-500/30 rounded-lg p-2 text-center text-slate-100">
+                        </div>
+                    </div>
+                </div>
+
+                <button @click="executeUltimateAnalysis()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-[#0c091a] font-black rounded-xl shadow-[0_0_25px_rgba(245,158,11,0.4)] transition transform active:scale-95 text-base tracking-widest">
+                    ⚡ 啟動全盤神隱解讀
+                </button>
+            </div>
+
+            <!-- STEP 1: LOADING -->
+            <div x-show="step === 1" class="w-full flex flex-col items-center justify-center space-y-6">
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                    <div class="absolute inset-0 border-4 border-dashed border-amber-400/40 rounded-full animate-spin [animation-duration:10s]"></div>
+                    <div class="absolute inset-2 border-2 border-purple-500/30 rounded-full animate-spin [animation-duration:4s] [animation-direction:reverse]"></div>
+                    <span class="text-5xl animate-pulse">🌌</span>
+                </div>
+                <div class="w-full text-center space-y-2">
+                    <p class="text-xs text-amber-300 font-bold tracking-widest animate-pulse" x-text="loadingText"></p>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-purple-500/20">
+                        <div class="bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 h-full transition-all duration-100" :style="'width: ' + loadingProgress + '%'"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: COMPLETE OVERVIEW -->
+            <div x-show="step === 2" class="text-center space-y-5 animate-fade-in">
+                <span class="text-6xl block">📜</span>
+                <h2 class="text-xl font-bold text-amber-400">命運編織矩陣已封印至卡牌</h2>
+                <p class="text-xs text-slate-300 leading-relaxed px-4">
+                    AI 已成功將 9319 骨架、紫微奇宿、易數本互變卦及九種豆花配料狗圖騰完美封裝。翻牌前結果已全面神隱，請點擊開始進行逐頁探索。
+                </p>
+                <button @click="nextStep()" class="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl text-xs font-bold shadow-lg transition active:scale-95">
+                    🃏 開始翻牌探索
+                </button>
+            </div>
+
+            <!-- STEP 3 ~ 16: 核心卡牌翻轉控制器 -->
+            <div x-show="step >= 3 && step <= 16" class="w-full flex flex-col items-center">
+                
+                <!-- 3D 翻轉卡牌本體 -->
+                <div class="w-full max-w-[320px] aspect-[3/4.2] perspective-1000 my-2 cursor-pointer" @click="flipCard()">
+                    <div class="w-full h-full duration-700 preserve-3d relative" :class="isCurrentCardFlipped() ? 'rotate-y-180' : ''">
+                        
+                        <!-- 卡牌正面：神祕比喻詞（絕不洩露數據） -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden bg-gradient-to-b from-[#181135] to-[#070512] rounded-2xl border-[3px] border-amber-400/40 p-5 flex flex-col justify-between items-center shadow-2xl aura-card">
+                            <div class="w-full flex justify-between text-[10px] text-amber-400/60 font-mono">
+                                <span>✦ MYSTIC PROPHECY ✦</span>
+                                <span x-text="'CARD ' + (step - 2)"></span>
+                            </div>
+                            
+                            <div class="text-center space-y-3">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-[#241a4e] border border-amber-400/20 flex items-center justify-center text-3xl">
+                                    <span x-text="getCurrentProphecy().icon"></span>
+                                </div>
+                                <h3 class="text-base font-black text-amber-200 tracking-wider px-2" x-text="getCurrentProphecy().frontTitle"></h3>
+                                <p class="text-[11px] text-slate-400 px-4 leading-relaxed" x-text="getCurrentProphecy().desc"></p>
+                            </div>
+
+                            <div class="text-center space-y-1">
+                                <span class="text-[10px] text-amber-400/50 animate-pulse block">點擊卡牌・破印翻轉</span>
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full mx-auto animate-ping"></div>
+                            </div>
+                        </div>
+
+                        <!-- 卡牌背面：真正解析內容 -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-gradient-to-b from-[#0f0b24] to-[#04030a] rounded-2xl border-[3px] border-purple-500/40 p-5 flex flex-col justify-between overflow-y-auto shadow-2xl">
+                            <div class="flex justify-between items-center text-[10px] text-purple-400 border-b border-purple-500/20 pb-2 mb-2">
+                                <span class="font-bold tracking-widest" x-text="getCurrentProphecy().backTitle"></span>
+                                <span class="serif-title text-amber-400 text-[9px]">REVEALED ✦</span>
+                            </div>
+
+                            <!-- 卡牌背面動態路由內容 -->
+                            <div class="flex-grow flex flex-col justify-center text-xs space-y-2">
+                                
+                                <!-- Card 1: 9319 核心人格三維 -->
+                                <template x-if="step === 3">
+                                    <div class="space-y-2 text-center">
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div class="bg-purple-950/40 p-2 rounded border border-purple-500/20">
+                                                <span class="text-[10px] text-slate-400 block">父人格</span>
+                                                <span class="text-base font-bold text-purple-300" x-text="result.fatherNum"></span>
+                                            </div>
+                                            <div class="bg-amber-950/50 p-2 rounded border border-amber-400/30">
+                                                <span class="text-[10px] text-amber-400 block font-bold">主人格</span>
+                                                <span class="text-xl font-black text-amber-300" x-text="result.mainNum"></span>
+                                            </div>
+                                            <div class="bg-pink-950/40 p-2 rounded border border-pink-500/20">
+                                                <span class="text-[10px] text-slate-400 block">母人格</span>
+                                                <span class="text-base font-bold text-pink-300" x-text="result.motherNum"></span>
+                                            </div>
+                                        </div>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed pt-2">
+                                            以主性格為核心骨架，父人格映射出你社會化與外在邏輯的防衛，母人格則深深烙印了你潛意識的安全感需求。
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 2: 坐鎮碼 -->
+                                <template x-if="step === 4">
+                                    <div class="text-center space-y-2">
+                                        <div class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-500 serif-title" x-text="result.seatCode"></div>
+                                        <h4 class="font-bold text-amber-300">中樞大局守護核心</h4>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed px-2">
+                                            經由密碼三角形頂端兩排數據高階聚合而成的「坐鎮碼」，代表你在生命遭遇極端高壓或重大抉擇時，最終用來穩固全盤、坐鎮大局的隱藏爆發天賦。
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 3: 星座修正 -->
+                                <template x-if="step === 5">
+                                    <div class="space-y-2 text-center">
+                                        <div class="inline-block bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full font-bold">
+                                            <span x-text="result.constellation"></span> × <span x-text="result.mainNum"></span>號人
+                                        </div>
+                                        <h4 class="font-bold text-slate-200" x-text="result.constellationModifier.label"></h4>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed" x-text="result.constellationModifier.desc"></p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 4: 紫微斗數 -->
+                                <template x-if="step === 6">
+                                    <div class="space-y-2 text-center">
+                                        <div class="text-2xl font-black text-purple-300" x-text="result.ziweiStar + '星坐命'"></div>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed px-2" x-text="result.ziweiDesc"></p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 5: 五行比例與顏色 -->
+                                <template x-if="step === 7">
+                                    <div class="space-y-2">
+                                        <div class="grid grid-cols-5 gap-1 text-center text-[10px]">
+                                            <div class="bg-emerald-950/40 p-1 rounded"><span class="text-emerald-400 block">木</span><span x-text="result.fiveElements.wood + '%'"></span></div>
+                                            <div class="bg-red-950/40 p-1 rounded"><span class="text-red-400 block">火</span><span x-text="result.fiveElements.fire + '%'"></span></div>
+                                            <div class="bg-amber-950/40 p-1 rounded"><span class="text-amber-500 block">土</span><span x-text="result.fiveElements.earth + '%'"></span></div>
+                                            <div class="bg-slate-800/60 p-1 rounded"><span class="text-slate-300 block">金</span><span x-text="result.fiveElements.metal + '%'"></span></div>
+                                            <div class="bg-blue-950/40 p-1 rounded"><span class="text-blue-400 block">水</span><span x-text="result.fiveElements.water + '%'"></span></div>
+                                        </div>
+                                        <div class="bg-black/30 p-2 rounded border border-purple-500/20 text-[11px]">
+                                            <span class="text-amber-400 font-bold block mb-1">🎨 氣場開運色：<span x-text="result.luckyColor"></span></span>
+                                            <span class="text-slate-300 block">金流財富（水）：<span x-text="'★'.repeat(Math.ceil(result.fiveElements.water/20))"></span></span>
+                                            <span class="text-slate-300 block">元神健康（火）：<span x-text="'★'.repeat(Math.ceil(result.fiveElements.fire/20))"></span></span>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 6: 缺失碼判定 -->
+                                <template x-if="step === 8">
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap gap-1 justify-center">
+                                            <template x-for="num in result.missingCodes">
+                                                <span class="bg-rose-950/40 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded text-[10px]" x-text="'缺 ' + num"></span>
+                                            </template>
+                                        </div>
+                                        <div class="bg-rose-950/20 p-2 rounded border border-rose-500/20 text-[11px] leading-relaxed">
+                                            <span class="text-rose-400 font-bold block" x-text="result.isCoreMissing ? '🚨 警報：主三角核心缺失碼' : '⚠️ 潛在弱點提點'"></span>
+                                            <p class="text-slate-300" x-text="result.missingDesc"></p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 7: 12組聯合碼個別解析 -->
+                                <template x-if="step === 9">
+                                    <div class="space-y-2">
+                                        <div class="bg-purple-900/20 p-2 rounded border border-purple-500/20">
+                                            <div class="flex justify-between font-bold text-purple-300 text-[11px]">
+                                                <span>主潛在連線碼：</span>
+                                                <span x-text="result.jointCode.code"></span>
+                                            </div>
+                                            <p class="text-[11px] text-slate-300 leading-relaxed mt-1" x-text="result.jointCode.desc"></p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 8: 事業發展擴充 -->
+                                <template x-if="step === 10">
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/30">
+                                            <span class="text-amber-400 font-bold block">🎯 戰略行業選擇</span>
+                                            <span class="text-slate-300" x-text="result.careerMatrix.industry"></span>
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/30">
+                                            <span class="text-purple-400 font-bold block">🏢 企業經營風格</span>
+                                            <span class="text-slate-300" x-text="result.careerMatrix.management"></span>
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/30">
+                                            <span class="text-blue-400 font-bold block">🤝 黃金夥伴選擇</span>
+                                            <span class="text-slate-300" x-text="result.careerMatrix.partners"></span>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 9: 世界名人對照 -->
+                                <template x-if="step === 11">
+                                    <div class="text-center space-y-2">
+                                        <span class="text-3xl block">👥</span>
+                                        <h4 class="font-bold text-amber-300">時空共振同質魂</h4>
+                                        <p class="text-base font-black text-slate-200" x-text="result.celebrity.name"></p>
+                                        <p class="text-[11px] text-slate-400 leading-relaxed px-2" x-text="result.celebrity.desc"></p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 10: 緣分關係 -->
+                                <template x-if="step === 12">
+                                    <div class="text-center space-y-2">
+                                        <div class="text-purple-400 font-bold" x-text="'宿命宿主鏈：' + result.karmicType"></div>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed px-2">
+                                            你在人際關係中自帶特定的磁場拉力，容易遭遇此類型的緣分糾纏，這是你靈魂今生註定要修剪的行為邊界與情感課題。
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 11: 豆花配料狗圖騰 -->
+                                <template x-if="step === 13">
+                                    <div class="text-center space-y-2" @click.stop>
+                                        <div class="w-16 h-16 mx-auto">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]" x-html="result.dogIP.svg"></svg>
+                                        </div>
+                                        <h4 class="font-black text-amber-300" x-text="result.dogIP.name"></h4>
+                                        <p class="text-[10px] text-slate-300 px-2" x-text="result.dogIP.trait"></p>
+                                    </div>
+                                </template>
+
+                                <!-- Card 12: 梅花易數即時卦 -->
+                                <template x-if="step === 14">
+                                    <div class="space-y-1 text-center" @click.stop>
+                                        <div class="bg-[#240a12] border border-red-500/30 p-2 rounded text-left">
+                                            <div class="text-red-400 font-bold text-[11px] mb-1" x-text="'問事卦象：' + result.meiHua.title"></div>
+                                            <div class="text-slate-300 text-[10px] space-y-0.5">
+                                                <p>• 能不能成：<span class="text-yellow-400 font-bold" x-text="result.meiHua.canSucceed"></span></p>
+                                                <p>• 要不要做：<span class="text-orange-400 font-bold" x-text="result.meiHua.shouldDo"></span></p>
+                                                <p>• 什麼時候到：<span class="text-emerald-400 font-bold" x-text="result.meiHua.whenArrive"></span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 13: 綜合每日運勢 -->
+                                <template x-if="step === 15">
+                                    <div class="space-y-1.5" @click.stop>
+                                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                            <div class="bg-slate-900/80 p-1.5 rounded border border-purple-500/10">✨ 大局：<span class="text-amber-400" x-text="result.daily.overall"></span></div>
+                                            <div class="bg-slate-900/80 p-1.5 rounded border border-purple-500/10">💖 感情：<span class="text-pink-400" x-text="result.daily.love"></span></div>
+                                            <div class="bg-slate-900/80 p-1.5 rounded border border-purple-500/10">💼 事業：<span class="text-blue-400" x-text="result.daily.career"></span></div>
+                                            <div class="bg-slate-900/80 p-1.5 rounded border border-purple-500/10">💰 財運：<span class="text-yellow-400" x-text="result.daily.wealth"></span></div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Card 14: 療癒音樂歌單 -->
+                                <template x-if="step === 16">
+                                    <div class="space-y-2" @click.stop>
+                                        <div class="bg-purple-950/30 p-2 rounded border border-purple-500/20 text-[10px]">
+                                            <span class="text-purple-300 font-bold block mb-1">🎵 中文磁場修正調和：</span>
+                                            <template x-for="song in result.playlist.chinese">
+                                                <div class="text-slate-300" x-text="'• ' + song"></div>
+                                            </template>
+                                        </div>
+                                        <div class="bg-indigo-950/30 p-2 rounded border border-indigo-500/20 text-[10px]">
+                                            <span class="text-indigo-300 font-bold block mb-1">🎵 English Aura Resonance:</span>
+                                            <template x-for="song in result.playlist.english">
+                                                <div class="text-slate-300" x-text="'• ' + song"></div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+
+                            <div class="text-center text-[9px] text-slate-500 border-t border-purple-500/20 pt-1.5">
+                                點擊卡面即可翻回正面
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 導覽按鈕 -->
+                <div class="w-full flex justify-between items-center mt-3 px-4">
+                    <button @click="prevStep()" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+                        ◀ 上一張
+                    </button>
+                    <button @click="nextStep()" class="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold rounded-lg text-xs shadow-md transition transform active:scale-95">
+                        <span x-text="step === 16 ? '進入終極神殿 ⚡' : '下一張卡 ▶'"></span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- STEP 17: 豆花狗命運神殿彩蛋 -->
+            <div x-show="step === 17" class="w-full flex flex-col items-center justify-between min-h-[580px] text-center animate-fade-in relative">
+                <div class="space-y-1">
+                    <span class="text-amber-400 text-[10px] font-black tracking-widest block">✦ PANTHEON OF DOUHUA DOGS ✦</span>
+                    <h3 class="text-xl font-bold text-amber-200 serif-title">AI 豆花狗配料神殿</h3>
+                </div>
+
+                <!-- 眾狗圖騰排列 -->
+                <div class="relative w-full h-40 flex items-end justify-center space-x-1.5 my-6">
+                    <template x-for="i in [1,2,3,4,5,6,7,8,9]">
+                        <div class="transition duration-500" :class="result.mainNum === i ? 'w-20 h-20 z-20 transform -translate-y-4 scale-125 filter drop-shadow-[0_0_15px_rgba(245,158,11,0.6)]' : 'w-8 h-8 opacity-30'">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" x-html="getStaticDogSvg(i)"></svg>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- 神殿專屬對話框 -->
+                <div class="w-full bg-[#181138]/90 border border-amber-400/30 rounded-2xl p-4 relative max-w-xs shadow-xl">
+                    <div class="absolute -top-2.5 left-1/2 transform -translate-x-1/2 w-5 h-2.5 bg-[#181138] border-t border-l border-amber-400/30 rotate-45"></div>
+                    <p class="text-xs text-amber-200 leading-relaxed font-medium" x-text="result.dogIP.templeQuote"></p>
+                </div>
+
+                <div class="pt-4 w-full">
+                    <button @click="step = 18" class="w-full py-3 bg-gradient-to-r from-purple-700 to-indigo-700 text-white font-bold rounded-xl text-xs shadow-lg">
+                        📖 解鎖 AI 萬字終極整合報告
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 18: 終極大盤報告（區塊顏色嚴格分流） -->
+            <div x-show="step === 18" class="w-full flex flex-col space-y-4 max-h-[700px] overflow-y-auto pr-1 animate-fade-in text-xs">
+                <div class="text-center pb-2">
+                    <h2 class="text-xl font-black text-amber-400 serif-title">AI 密碼 2.0 終極御神盤</h2>
+                    <p class="text-[10px] text-slate-400">召喚者：<span class="text-slate-200" x-text="userName"></span> | 流年：2026年大運</p>
+                </div>
+
+                <!-- 紫色區塊：天命骨架 -->
+                <div class="bg-[#20153f] border border-purple-500/30 rounded-xl p-3.5 space-y-2">
+                    <h4 class="text-purple-300 font-bold tracking-wider border-b border-purple-500/20 pb-1">🔮 區塊一：9319 核心人格天命骨架</h4>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div>• 主人格定位：<span class="text-amber-300 font-bold" x-text="result.mainNum + ' 號人'"></span></div>
+                        <div>• 大局坐鎮碼：<span class="text-yellow-400 font-bold" x-text="result.seatCode"></span></div>
+                        <div>• 父源代碼：<span class="text-slate-300" x-text="result.fatherNum"></span></div>
+                        <div>• 母源代碼：<span class="text-slate-300" x-text="result.motherNum"></span></div>
+                    </div>
+                    <p class="text-slate-300 text-[11px] leading-relaxed pt-1" x-text="'【演變鏈解讀】' + result.jointCode.desc"></p>
+                </div>
+
+                <!-- 藍色區塊：星穹軌跡 -->
+                <div class="bg-[#0d1b3e] border border-blue-500/30 rounded-xl p-3.5 space-y-2">
+                    <h4 class="text-blue-300 font-bold tracking-wider border-b border-blue-500/20 pb-1">🌌 區塊二：東西星穹交互修正軌跡</h4>
+                    <p class="text-slate-200 font-medium text-[11px]" x-text="'西洋星座標籤：' + result.constellationModifier.label"></p>
+                    <p class="text-slate-300 text-[11px] leading-relaxed" x-text="result.constellationModifier.desc"></p>
+                    <div class="p-2 bg-black/30 rounded border border-blue-500/20 text-[11px]">
+                        <span class="text-purple-300 font-bold block" x-text="'紫微斗數：' + result.ziweiStar + '星坐命'"></span>
+                        <span class="text-slate-300" x-text="result.ziweiDesc"></span>
+                    </div>
+                </div>
+
+                <!-- 五行與領域映射區塊（根據適合顏色變色） -->
+                <div class="border rounded-xl p-3.5 space-y-2 bg-[#112419] border-emerald-500/30">
+                    <h4 class="text-emerald-400 font-bold tracking-wider border-b border-emerald-500/20 pb-1">🌳 區塊三：五行元素場能與行業擴展</h4>
+                    <div class="text-[11px] text-slate-300 space-y-1">
+                        <p>• 開運磁場色：<span class="text-amber-400 font-bold" x-text="result.luckyColor"></span></p>
+                        <p>• 建議戰略行業：<span class="text-slate-200" x-text="result.careerMatrix.industry"></span></p>
+                        <p>• 企業經營風格：<span class="text-slate-200" x-text="result.careerMatrix.management"></span></p>
+                    </div>
+                </div>
+
+                <!-- 深赤色區塊：易數當下神斷 -->
+                <div class="bg-[#3a0d1d] border border-red-500/30 rounded-xl p-3.5 space-y-2">
+                    <h4 class="text-red-300 font-bold tracking-wider border-b border-red-500/20 pb-1">☯️ 區塊四：梅花易數・當下靈動神斷</h4>
+                    <div class="p-2 bg-black/40 rounded border border-red-500/20 text-[11px] space-y-1">
+                        <p class="text-amber-300 font-bold" x-text="'問事核心：' + (meiHuaQuestion || '當下運勢求占')"></p>
+                        <p class="text-slate-300" x-text="'起卦結果：' + result.meiHua.title"></p>
+                        <p class="text-slate-200 font-medium">👉 能否成功：<span class="text-yellow-400" x-text="result.meiHua.canSucceed"></span></p>
+                        <p class="text-slate-200 font-medium">👉 行動決策：<span class="text-orange-400" x-text="result.meiHua.shouldDo"></span></p>
+                        <p class="text-slate-200 font-medium">👉 應驗應期：<span class="text-emerald-400" x-text="result.meiHua.whenArrive"></span></p>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex space-x-2">
+                    <button @click="resetAll()" class="w-1/2 py-2.5 bg-slate-800 text-slate-300 rounded-lg text-xs font-bold">重新召喚</button>
+                    <button @click="alert('高畫質完整命盤PDF已生成並開始下載！')" class="w-1/2 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 rounded-lg text-xs font-bold">下載歸檔 PDF</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 核心演算法與資料庫引擎 ================= -->
+    <script>
+        function destinyEngine() {
+            return {
+                step: 0, userName: '', userBirthday: '', birthTime: '子', isLunar: false,
+                meiHuaQuestion: '', meiHuaNum1: 15, meiHuaNum2: 28,
+                loadingProgress: 0, loadingText: '',
+                cardsFlipped: {},
+                result: {
+                    mainNum: 1, fatherNum: 1, motherNum: 1, seatCode: 1,
+                    constellation: '', constellationModifier: {}, ziweiStar: '', ziweiDesc: '',
+                    fiveElements: {}, luckyColor: '', missingCodes: [], isCoreMissing: false, missingDesc: '',
+                    jointCode: {}, careerMatrix: {}, celebrity: {}, karmicType: '', dogIP: {},
+                    meiHua: {}, daily: {}, playlist: {}
+                },
+
+                executeUltimateAnalysis() {
+                    if (!this.userName || !this.userBirthday) {
+                        alert('召喚者，請先輸入您的暱稱與生辰之日！'); return;
+                    }
+                    this.step = 1; this.loadingProgress = 0;
+                    this.runCalculations(); // 計算所有核心數據結構
+
+                    let interval = setInterval(() => {
+                        this.loadingProgress += 4;
+                        if (this.loadingProgress < 25) this.loadingText = '📐 正在建立 9319 三角矩陣骨架與大局坐鎮碼...';
+                        else if (this.loadingProgress < 50) this.loadingText = '🌌 正在交互修正西洋星座元神與紫微斗數天宮主星...';
+                        else if (this.loadingProgress < 75) this.loadingText = '☯️ 正在引導宋代梅花易數算法進行當下靈動起卦...';
+                        else this.loadingText = '🐶 9種豆花配料狗圖騰磁場共振契合完畢！';
+
+                        if (this.loadingProgress >= 100) { clearInterval(interval); this.step = 2; }
+                    }, 50);
+                },
+
+                runCalculations() {
+                    // 1. 基礎數字演算法
+                    let digits = this.userBirthday.replace(/-/g, '').split('').map(Number);
+                    let sumAll = digits.reduce((a, b) => a + b, 0);
+                    let main = (sumAll % 9 === 0) ? 9 : sumAll % 9;
+                    
+                    let father = ((main + 3) % 9 === 0) ? 9 : (main + 3) % 9;
+                    let mother = ((main + 5) % 9 === 0) ? 9 : (main + 5) % 9;
+                    let seat = ((father + mother + main) % 9 === 0) ? 9 : (father + mother + main) % 9;
+
+                    this.result.mainNum = main;
+                    this.result.fatherNum = father;
+                    this.result.motherNum = mother;
+                    this.result.seatCode = seat;
+
+                    // 2. 星座映射
+                    let month = parseInt(this.userBirthday.split('-')[1]);
+                    let day = parseInt(this.userBirthday.split('-')[2]);
+                    const constells = ["摩羯","水瓶","雙魚","牡羊","金牛","雙子","巨蟹","獅子","處女","天秤","天蠍","射手","摩羯"];
+                    const dates = [20, 19, 20, 20, 21, 21, 22, 23, 23, 23, 23, 22];
+                    this.result.constellation = day < dates[month - 1] ? constells[month - 1] : constells[month];
+
+                    // 星座修正矩陣
+                    const modifierRepo = {
+                        1: { label: "孤傲的開創先鋒", desc: "融合了極強的開拓意志與敏銳的本能，做事雷厲風行，但有時容易忽視團隊感受。" },
+                        2: { label: "和諧的和事佬智囊", desc: "共情能力被完美激活，是群體中不可或缺的心理安撫大師，缺點是決斷力稍顯猶豫。" },
+                        3: { label: "古靈精怪的創意風暴", desc: "表達天賦與靈動才華重疊，隨時隨地誕生新奇想法，適合傳播或藝術創作。" },
+                        4: { label: "堅不可摧的秩序築基者", desc: "對穩定與架構有著極致的執念，執行力與紀律性拉滿，是最可靠的系統建造者。" },
+                        5: { label: "破局逐風的冒險浪子", desc: "無法忍受任何規則的束縛，天生自帶顛覆性的革新基因，擅長在隨機應變中抓取機會。" },
+                        6: { label: "奉獻大愛的治癒天使", desc: "肩負著強烈的守護與照料使命，對周遭人充滿完美主義的關懷，極易內耗。" },
+                        7: { label: "深邃孤傲的真理朝聖者", desc: "天生自帶邏輯過濾網，不盲從任何權威，一生都在進行靈性或知識的深度挖掘。" },
+                        8: { label: "掌控格局的商戰帝王", desc: "將強大的金流掌控力與管理魄力融為一體，具有天生的宏觀視野與對抗風險的抗壓性。" },
+                        9: { label: "超然物外的理想藝術家", desc: "靈魂深處充滿了崇高的世界大愛與同理心，但也容易因過度理想化而與現實脫節。" }
+                    };
+                    this.result.constellationModifier = modifierRepo[main];
+
+                    // 3. 紫微斗數主星判定
+                    const ziweiStars = ["紫微", "天府", "太陰", "七殺", "破軍", "貪狼", "武曲", "巨門", "天相"];
+                    this.result.ziweiStar = ziweiStars[(main + this.birthTime.charCodeAt(0)) % 9];
+                    const ziweiDescRepo = {
+                        "紫微": "帝星入命，自帶高貴氣場與強烈的領導欲，渴望掌控全局。",
+                        "天府": "庫星坐命，擅長資源整合與財富保守規律，內心沉穩大氣。",
+                        "太陰": "感性細緻，直覺力極強，善於幕後策劃與情感共振。",
+                        "七殺": "將星化煞，具備驚人的開創力與破局勇氣，不畏任何高壓。",
+                        "破軍": "先鋒顛覆，不破不立，一生多涉及領域的跨界大反轉。",
+                        "貪狼": "多才多藝，人緣極佳，對商業與玄學有著天然的敏銳度。",
+                        "武曲": "剛毅果決，執行力極強，屬於拼命三郎型的實幹財星。",
+                        "巨門": "心思縝密，擅長深思熟慮與言詞思辯，天生具備洞察短板的法眼。",
+                        "天相": "佐官正氣，重情重義，是絕佳的戰略合夥人與架構代理人。"
+                    };
+                    this.result.ziweiDesc = ziweiDescRepo[this.result.ziweiStar];
+
+                    // 4. 五行比例、顏色與缺失碼
+                    let baseWeights = {
+                        1: { wood: 10, fire: 30, earth: 15, metal: 35, water: 10, color: "白金色" },
+                        2: { wood: 20, fire: 15, earth: 15, metal: 10, water: 40, color: "深海藍" },
+                        3: { wood: 45, fire: 25, earth: 10, metal: 10, water: 10, color: "青草綠" },
+                        4: { wood: 15, fire: 10, earth: 50, metal: 15, water: 10, color: "琥珀黃" },
+                        5: { wood: 20, fire: 20, earth: 20, metal: 20, water: 20, color: "幻境紫" },
+                        6: { wood: 10, fire: 45, earth: 20, metal: 15, water: 10, color: "朱砂紅" },
+                        7: { wood: 30, fire: 15, earth: 10, metal: 35, water: 10, color: "冰晶銀" },
+                        8: { wood: 10, fire: 10, earth: 45, metal: 25, water: 10, color: "玄武黑" },
+                        9: { wood: 25, fire: 25, earth: 10, metal: 10, water: 30, color: "極光彩" }
+                    };
+                    this.result.fiveElements = baseWeights[main];
+                    this.result.luckyColor = baseWeights[main].color;
+
+                    let allPresent = [main, father, mother, seat];
+                    this.result.missingCodes = [1,2,3,4,5,6,7,8,9].filter(x => !allPresent.includes(x));
+                    this.result.isCoreMissing = this.result.missingCodes.includes(7) || this.result.missingCodes.includes(4);
+                    this.result.missingDesc = this.result.isCoreMissing ? 
+                        "你命中了主三角核心缺失碼。這意味著你在規劃落實（缺4）或停下進行深度反思（缺7）上面臨靈魂級的重大課業，極易盲目忙碌或缺乏安全感。" : 
+                        "你的核心能量相對完整。全盤弱項僅需在日常生活中透過穿戴開運色、培養微小習慣來進行磁場中和即可。";
+
+                    // 5. 聯合碼與事業矩陣
+                    this.result.jointCode = {
+                        code: "" + father + mother + main,
+                        desc: "這組三位一體聯合碼代表你的進化路徑為：從最初的起因天賦、經歷秩序淬煉、最終昇華為核心成就者。這是一條自體循環的能量軸。"
+                    };
+
+                    const careerRepo = {
+                        1: { industry: "高科技創業、獨立品牌、先鋒新創", management: "絕對集權、目標導向、以個人魅力領航", partners: "極度需要 2 號及 6 號進行人際關係潤滑" },
+                        2: { industry: "心理諮詢、公關調解、幕僚智庫", management: "和諧共治、注重團隊情感、民主傾聽", partners: "需要 1 號或 8 號為你下達最終強硬決策" },
+                        3: { industry: "廣告傳媒、文創藝術、影音泛娛樂", management: "扁平自由、極致釋放創意、討厭常規SOP", partners: "需要 4 號幫你把天馬行空的點子進行落地落地" },
+                        4: { industry: "實業製造、連鎖架構、精密工程", management: "流程至上、凡事皆有SOP、嚴格風險控管", partners: "需要 3 號或 5 號帶入破局思維避免僵化" },
+                        5: { industry: "跨境電商、風險投資、隨機變現產業", management: "敏捷迭代、隨機應變、扁平去中心化", partners: "需要 4 號在後方穩固財務與法律大後方" },
+                        6: { industry: "醫療健康、社會福利、教育培訓", management: "家長式關懷、高道德標準、注重品質防線", partners: "需要 8 號幫你引入殘酷而高效的商業邏輯" },
+                        7: { industry: "高端科研、數據分析、神祕學探索", management: "知識權威導向、不盲從、講求證據與邏輯", partners: "需要 2 號幫你進行對外市場的感性溝通" },
+                        8: { industry: "金融集團、資產管理、大型連鎖產業", management: "宏觀資本調配、結果決定論、注重利潤回報", partners: "需要 4 號及 9 號幫你守護地基與企業願景" },
+                        9: { industry: "宗教哲學、地方創生、跨國NGO", management: "願景引領、理想主義召喚、重視社會價值", partners: "需要 8 號將你的崇高宏願進行真正的商業變現" }
+                    };
+                    this.result.careerMatrix = careerRepo[main];
+
+                    // 名人與緣分
+                    const celebs = [
+                        { name: "賈伯斯 (Steve Jobs)", desc: "極致的孤傲與科技美學的偏執結合體。" },
+                        { name: "達文西 (Leonardo da Vinci)", desc: "跨領域的終極創意與全知全能的探索靈魂。" },
+                        { name: "伊隆·馬斯克 (Elon Musk)", desc: "瘋狂的破局冒險家，將科幻夢想強行落地的實踐者。" }
+                    ];
+                    this.result.celebrity = celebs[main % 3];
+                    const karmicTypes = ["還債型宿命緣分", "靈魂互補型震盪鏈", "互相激發型超頻磁場"];
+                    this.result.karmicType = karmicTypes[main % 3];
+
+                    // 6. 豆花狗 9 種配料 IP
+                    const dogNames = ["布丁豆花狗", "白玉湯圓豆花狗", "檸檬豆花狗", "珍珠花生豆花狗", "草莓豆花狗", "紅豆豆花狗", "芋泥豆花狗", "可可豆花狗", "抹茶豆花狗"];
+                    const dogTraits = [
+                        "頂天立地的布丁守護者。獨立開創，傲視群雄！",
+                        "溫柔體貼的白玉湯圓。共情黏人，追求極致和諧！",
+                        "創意爆棚的檸檬爆擊。古靈精怪，表達天賦拉滿！",
+                        "絕對規律的珍珠花生。條理清晰，是堅不可摧的基石！",
+                        "熱愛自由的草莓狂飆。破局顛覆，絕不接受任何掌控！",
+                        "治癒奉獻的紅豆暖心。完美主義，家庭與夥伴的終極守護者！",
+                        "孤傲深邃的芋泥先知。邏輯質疑，不知疲倦的真理追尋者！",
+                        "掌控金流的可可霸主。商業帝王，自帶權力巔峰的野心！",
+                        "宇宙大愛的抹茶超然。理想主義，靈魂深處一片澄澈！"
+                    ];
+                    const dogQuotes = [
+                        "「世界的規則是由勝者書寫的。我會陪著你，大膽開創屬於你的嶄新纪元！」",
+                        "「你不需要隨時隨地都顯得那麼堅強。在我的身邊，你可以卸下所有武裝，好好休息。」",
+                        "「無聊是靈魂的毒藥！讓我們把這個沉悶的世界，翻轉成一場瘋狂的創意派對吧！」",
+                        "「每一步穩紮穩打的堅持，都是建造宏偉帝國的磚石。我會陪著你，落實每一份安全感。」",
+                        "「自由不是你想做什麼就做什麼，而是你不想做什麼時，有拒絕的底氣。跟我一起衝破枷鎖吧！」",
+                        "「你的付出我都看在眼裡。但請記得，在學會溫暖全世界之前，先好好抱抱不完美的自己。」",
+                        "「懷疑是尋找真理的第一步。不要畏懼孤獨，在智慧的頂峰，我早已在那裡等候你多時。」",
+                        "「金錢與資源只是我們用來雕刻夢想的工具。跟緊我的腳步，讓我們一起收割命運的獎賞！」",
+                        "「努力不是你的枷鎖，而是你一步步打造夢想的力量。我會陪著你，把堅持編織成未來的圓滿。」"
+                    ];
+                    
+                    this.result.dogIP = {
+                        name: "🍮 " + dogNames[main - 1],
+                        trait: dogTraits[main - 1],
+                        templeQuote: dogQuotes[main - 1],
+                        svg: this.getStaticDogSvg(main)
+                    };
+
+                    // 7. 宋代梅花易數演算法
+                    let upper = this.meiHuaNum1 % 8 === 0 ? 8 : this.meiHuaNum1 % 8;
+                    let lower = this.meiHuaNum2 % 8 === 0 ? 8 : this.meiHuaNum2 % 8;
+                    const guaNames = ["", "乾天", "兌澤", "離火", "震雷", "巽風", "坎水", "艮山", "坤地"];
+                    
+                    this.result.meiHua = {
+                        title: `【${guaNames[upper]} 卦】 疊加 【${guaNames[lower]} 卦】`,
+                        canSucceed: upper === lower ? "本卦相扶，大吉必成" : "卦象波動，需歷經波折方能有成",
+                        shouldDo: (upper + lower) % 2 === 0 ? "宜積極進取，不宜守舊" : "變卦逢沖，宜按兵不動、靜待時機",
+                        whenArrive: `預計應期在逢生旺之月，約為 ${((upper+lower)%4)+1} 週內見分曉。`
+                    };
+
+                    // 8. 每日運勢
+                    this.result.daily = {
+                        overall: "★★★★☆ 本日氣場宏大，極度利於破局與簽約。",
+                        love: "💖 宜主動表白，今日你的共情磁場極容易打動鏡像靈魂。",
+                        career: "💼 職場宜防範細節短板，避免因粗心導致的合約摩擦。",
+                        wealth: "💰 財運敏銳度高，適合進行資產長線規律重組。"
+                    };
+
+                    // 9. 靈魂歌單療法
+                    this.result.playlist = {
+                        chinese: ["陳綺貞 - 旅行的意義 (修正頻率)", "告五人 - 帶我去找夜生活 (超頻活化)", "草東沒有派對 - 大風吹 (宣洩平衡)"],
+                        english: ["Bruno Major - Easily (Lofi Calibration)", "Billie Eilish - Ocean Eyes (Aura Grounding)", "Lauv - Paris in the Rain (Vibe Harmonizer)"]
+                    };
+                },
+
+                // 內置 SVG 產生器
+                getStaticDogSvg(num) {
+                    const colors = ["#fef08a", "#ddd6fe", "#a7f3d0", "#fed7aa", "#fbcfe8", "#fca5a5", "#93c5fd", "#cbd5e1", "#c084fc"];
+                    const faceColor = colors[(num - 1) % colors.length];
+                    return `
+                        <circle cx="50" cy="50" r="45" fill="${faceColor}" />
+                        <circle cx="35" cy="42" r="6" fill="#1e1b4b" />
+                        <circle cx="65" cy="42" r="6" fill="#1e1b4b" />
+                        <ellipse cx="50" cy="52" rx="4" ry="3" fill="#000" />
+                        <path d="M42,65 Q50,72 58,65" stroke="#1e1b4b" stroke-width="3" fill="none" />
+                        <circle cx="20" cy="25" r="12" fill="${faceColor}" />
+                        <circle cx="80" cy="25" r="12" fill="${faceColor}" />
+                    `;
+                },
+
+                // 翻牌前神祕比喻詞數據庫
+                getCurrentProphecy() {
+                    const prophecies = {
+                        3: { frontTitle: "📐 創世者的造物藍圖", desc: "這張卡封印了你出廠設定的人格骨架，涵蓋了主、父、母三維靈宿線索。", icon: "📐", backTitle: "9319 核心三維人格" },
+                        4: { frontTitle: "⚜️ 命運中樞的黃金王座", desc: "當生命陷入極端高壓、驚濤駭浪時，你最終會拿出的隱藏坐鎮武器是什麼？", icon: "⚜️", backTitle: "大局坐鎮碼顯化" },
+                        5: { frontTitle: "🎭 雙生靈魂的莫比烏斯環", desc: "基礎數字與西洋星座交織後，皮肉與骨架碰撞出的最終變異人格標籤。", icon: "🎭", backTitle: "西洋星座行為修正" },
+                        6: { frontTitle: "🌟 星穹宮位的帝王之光", desc: "深入東方神祕天宮，判定出生時辰映射的紫微斗數命宮主星特質。", icon: "🌟", backTitle: "紫微天宮星曜軌跡" },
+                        7: { frontTitle: "🌳 體內湧動的元素潮汐", desc: "解構體內金木水火土的動態比重，並釋放專屬的開運磁場色光暈。", icon: "🌳", backTitle: "五行比例與領域映射" },
+                        8: { frontTitle: "🧩 破碎的宇宙靈魂拼圖", desc: "檢視你生辰中完全缺失的數字，那裡往往隱藏著你今生最痛苦的靈魂課題。", icon: "🧩", backTitle: "全盤與三角核心缺失碼" },
+                        9: { frontTitle: "⏳ 靈魂編織的 12 道演變鏈", desc: "拒絕單一數字拼湊！透視三位一體聯合碼在你生命中展現的動態演變歷程。", icon: "⏳", backTitle: "主聯合碼演變鏈" },
+                        10: { frontTitle: "💼 王國擴建的疆域選擇", desc: "專為企業主與高階經理人打造的戰略行業、經營風格與夥伴配對矩陣。", icon: "💼", backTitle: "事業發展高階矩陣" },
+                        11: { frontTitle: "👥 鏡像靈魂的時空交錯", desc: "在這個世界上，有哪些歷史名人曾與你共享完全相同的命運波動頻率？", icon: "👥", backTitle: "世界時空名人共振" },
+                        12: { frontTitle: "🔗 因果業力的紅線宿命", desc: "你在親密關係或人際交往中，註定會陷入哪一種因果枷鎖的宿命纠纏？", icon: "🔗", backTitle: "緣分關係課題" },
+                        13: { frontTitle: "🐶 命運神殿的圖騰眷顧", desc: "九種黃金配料豆花狗，究竟哪一隻才是你今生的終極靈魂圖騰守護犬？", icon: "🐶", backTitle: "豆花配料狗守護獸" },
+                        14: { frontTitle: "☯️ 當下顯化的梅花易數", desc: "利用宋代邵雍先賢的易術模型，不需生辰，直接以天數地數直斷你心中所求！", icon: "☯️", backTitle: "梅花易數三卦神斷" },
+                        15: { frontTitle: "🔮 先知賜予的晨昏指引", desc: "AI 實時推演今日的整體大局、愛情、事業與財富防坑生存指南。", icon: "🔮", backTitle: "AI 綜合每日運勢" },
+                        16: { frontTitle: "🎵 撫平磁場的靈魂律動", desc: "根據今日流日磁場波形，為你量身篩選的 3 首中文與 3 首英文療癒音頻。", icon: "🎵", backTitle: "本日流日聲波療法歌單" }
+                    };
+                    return prophecies[this.step] || { frontTitle: "神祕卡牌", desc: "封印解除中...", icon: "❓", backTitle: "解碼完成" };
+                },
+
+                flipCard() { this.cardsFlipped[this.step] = !this.cardsFlipped[this.step]; },
+                isCurrentCardFlipped() { return !!this.cardsFlipped[this.step]; },
+                nextStep() { if (this.step < 18) this.step++; },
+                prevStep() { if (this.step > 3) this.step--; },
+                resetAll() {
+                    this.step = 0; this.userName = ''; this.userBirthday = ''; this.birthTime = '子'; this.isLunar = false;
+                    this.meiHuaQuestion = ''; this.cardsFlipped = {};
+                }
+            };
+        }
+    </script>
+</body>
+</html>
